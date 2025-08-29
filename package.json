@@ -1,0 +1,16 @@
+{
+  "name": "videohub-pro",
+  "version": "1.0.0",
+  "description": "Complete video platform with all features",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "live-server"
+  },
+  "dependencies": {
+    "express": "^4.18.0",
+    "socket.io": "^4.0.0"
+  },
+  "keywords": ["video", "platform", "internship"],
+  "author": "Your Name"
+}

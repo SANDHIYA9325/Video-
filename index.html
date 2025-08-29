@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Video </title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎬  Video </h1>
+            <div class="time-location">
+                <span id="currentTime"></span>
+                <span id="userLocation"></span>
+            </div>
+        </div>
+
+        <!-- Login Section - Task 4 -->
+        <div class="section auth-section" id="authSection">
+            <h2>🔐 User Authentication</h2>
+            <div class="form-group">
+                <label>Select State:</label>
+                <select id="userState">
+                    <option value="">Choose State</option>
+                    <option value="tamil-nadu">Tamil Nadu</option>
+                    <option value="kerala">Kerala</option>
+                    <option value="karnataka">Karnataka</option>
+                    <option value="andhra-pradesh">Andhra Pradesh</option>
+                    <option value="telangana">Telangana</option>
+                    <option value="maharashtra">Maharashtra</option>
+                    <option value="gujarat">Gujarat</option>
+                    <option value="rajasthan">Rajasthan</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="userEmail" placeholder="Enter email">
+            </div>
+            <div class="form-group">
+                <label>Mobile:</label>
+                <input type="tel" id="userMobile" placeholder="Enter mobile number">
+            </div>
+            <div class="form-group">
+                <label>OTP:</label>
+                <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6">
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="sendOTP()">Send OTP</button>
+                <button class="btn btn-success" onclick="loginUser()">Login</button>
+            </div>
+            <div id="authStatus"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="mainContent" class="hidden">
+            <!-- Plans Section - Task 3 -->
+            <div class="section plans-section">
+                <h2>💎 Subscription Plans</h2>
+                <div class="plans-grid">
+                    <div class="plan-card" data-plan="free" onclick="selectPlan('free')">
+                        <h3>🆓 Free</h3>
+                        <p>5 min limit</p>
+                        <p class="price">₹0</p>
+                    </div>
+                    <div class="plan-card" data-plan="bronze" onclick="selectPlan('bronze')">
+                        <h3>🥉 Bronze</h3>
+                        <p>7 min limit</p>
+                        <p class="price">₹10</p>
+                    </div>
+                    <div class="plan-card" data-plan="silver" onclick="selectPlan('silver')">
+                        <h3>🥈 Silver</h3>
+                        <p>10 min limit</p>
+                        <p class="price">₹50</p>
+                    </div>
+                    <div class="plan-card" data-plan="gold" onclick="selectPlan('gold')">
+                        <h3>🥇 Gold</h3>
+                        <p>Unlimited</p>
+                        <p class="price">₹100</p>
+                    </div>
+                </div>
+                <div class="plan-status">
+                    <p>Current Plan: <span id="currentPlan">Free</span></p>
+                    <p>Time Remaining: <span id="timeRemaining">5:00</span></p>
+                </div>
+            </div>
+
+            <!-- Video Player Section - Task 5 -->
+            <div class="section video-section">
+                <h2>🎥 Custom Video Player</h2>
+                <div class="video-container" id="videoContainer">
+                    <video id="videoPlayer" class="video-player">
+                        <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Your browser does not support video.
+                    </video>
+                    <div class="video-overlay" id="videoOverlay">
+                        <div class="gesture-help">
+                            <p>📱 Gesture Controls:</p>
+                            <p>• Single tap = Play/Pause</p>
+                            <p>• Double tap left = -10s</p>
+                            <p>• Double tap right = +10s</p>
+                            <p>• Triple tap center = Next video</p>
+                            <p>• Triple tap left = Comments</p>
+                            <p>• Triple tap right = Close</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-controls">
+                    <button class="btn btn-primary" onclick="playPause()">⏯️</button>
+                    <button class="btn btn-primary" onclick="skipBack()">⏪ -10s</button>
+                    <button class="btn btn-primary" onclick="skipForward()">⏩ +10s</button>
+                    <button class="btn btn-primary" onclick="nextVideo()">⏭️ Next</button>
+                </div>
+                
+                <div class="video-selector">
+                    <select id="videoSelect" onchange="changeVideo()">
+                        <option value="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4">Sample Video 1</option>
+                        <option value="https://www.w3schools.com/html/mov_bbb.mp4">Big Buck Bunny</option>
+                        <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4">Elephants Dream</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Download Section - Task 2 -->
+            <div class="section download-section">
+                <h2>📥 Download Videos</h2>
+                <div class="download-info">
+                    <p>Daily Downloads: <span id="downloadCount">0/1</span></p>
+                    <p>Premium: <span id="premiumStatus">Not Active</span></p>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-success" onclick="downloadVideo()" id="downloadBtn">📥 Download Video</button>
+                    <button class="btn btn-warning" onclick="upgradeToPremium()">⭐ Get Premium</button>
+                </div>
+                <div id="downloadStatus"></div>
+                <div class="downloads-list" id="downloadsList"></div>
+            </div>
+
+            <!-- Comments Section - Task 1 -->
+            <div class="section comments-section" id="commentsSection">
+                <h2>💬 Comments & Translation</h2>
+                <div class="comment-form">
+                    <div class="form-row">
+                        <select id="commentLang">
+                            <option value="en">English</option>
+                            <option value="hi">Hindi</option>
+                            <option value="ta">Tamil</option>
+                            <option value="te">Telugu</option>
+                            <option value="kn">Kannada</option>
+                            <option value="ml">Malayalam</option>
+                        </select>
+                        <select id="translateLang">
+                            <option value="">Translate to...</option>
+                            <option value="en">English</option>
+                            <option value="hi">Hindi</option>
+                            <option value="ta">Tamil</option>
+                            <option value="te">Telugu</option>
+                            <option value="kn">Kannada</option>
+                            <option value="ml">Malayalam</option>
+                        </select>
+                    </div>
+                    <textarea id="commentText" placeholder="Write your comment..."></textarea>
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="postComment()">📝 Post</button>
+                        <button class="btn btn-warning" onclick="translateAllComments()">🌍 Translate All</button>
+                    </div>
+                </div>
+                <div class="comments-list" id="commentsList"></div>
+            </div>
+
+            <!-- Video Calling Section - Task 6 -->
+            <div class="section calling-section">
+                <h2>📹 Video Calling & Screen Share</h2>
+                <div class="call-controls">
+                    <input type="text" id="friendId" placeholder="Friend's ID">
+                    <button class="btn btn-success" onclick="startCall()">📞 Call</button>
+                    <button class="btn btn-warning" onclick="shareScreen()">🖥️ Share</button>
+                    <button class="btn btn-danger" onclick="endCall()">📵 End</button>
+                    <button class="btn btn-primary" onclick="toggleRecording()" id="recordBtn">🎥 Record</button>
+                </div>
+                <div class="video-streams">
+                    <div class="stream" id="localStream">Your Video</div>
+                    <div class="stream" id="remoteStream">Friend's Video</div>
+                </div>
+                <div id="callStatus"></div>
+                <div class="recordings-list" id="recordingsList"></div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" onclick="showSection('video')">🎬 Player</button>
+            <button class="nav-btn" onclick="showSection('download')">📥 Downloads</button>
+            <button class="nav-btn" onclick="showSection('comments')">💬 Comments</button>
+            <button class="nav-btn" onclick="showSection('calling')">📹 Calls</button>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notifications"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
